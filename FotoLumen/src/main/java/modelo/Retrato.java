@@ -1,6 +1,6 @@
 package modelo;
 
-public class Retrato extends ReservaFoto {
+public class Retrato extends ReservaFoto implements Resumible {
 
     private int personas;
     private String fondo;
@@ -37,10 +37,23 @@ public class Retrato extends ReservaFoto {
 //                '}';
 //    }
 
-
+    @Override
+    public int calcularValor() {
+        int valor = 0;
+        if (fondo == "simple") {
+            valor = (getCantSesiones() * getPersonas() * 50);
+        }
+        if (fondo == "especial") {
+            valor = (getCantSesiones() * getPersonas() * 150);
+        }
+        return valor;
+    }
 
     @Override
-    public void calcularValor() {
-        // Falta completar este metodo
+    public String obtenerResumen() {
+        return "Codigo: "+ getCodigo() + "\nDescripcion: "+ getDescripcion()
+                + "\nCantidad de Sesiones: "+ getCantSesiones() + "\nEstado: "+ getEstado()
+                + "\nReferencia Cliente: "+ getRefCliente()
+                + "\nTipo: Retrato \nPersonas: "+ getPersonas() + "\nFondo: "+ getFondo();
     }
 }
