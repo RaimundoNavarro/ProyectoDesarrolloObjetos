@@ -40,10 +40,10 @@ public class Retrato extends ReservaFoto implements Resumible {
     @Override
     public int calcularValor() {
         int valor = 0;
-        if (fondo == "simple") {
+        if (fondo.equals("simple")) {
             valor = (getCantSesiones() * getPersonas() * 50);
         }
-        if (fondo == "especial") {
+        if (fondo.equals("especial")) {
             valor = (getCantSesiones() * getPersonas() * 150);
         }
         return valor;

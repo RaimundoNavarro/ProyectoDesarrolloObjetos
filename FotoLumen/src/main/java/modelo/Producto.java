@@ -31,19 +31,19 @@ public class Producto extends ReservaFoto implements Resumible{
     @Override
     public int calcularValor() {
         int valor = 0;
-        if (escala == "pequeña") {
-            if (edicion == "basica") {
+        if (escala.equals("pequeña")) {
+            if (edicion.equals("basica")) {
                 valor = (getCantSesiones() * (2000));
             }
-            if (edicion == "avanzada") {
+            if (edicion.equals("avanzada")) {
                 valor = (getCantSesiones() * (2000 + 500));
             }
         }
-        if (escala == "grande") {
-            if (edicion == "basica") {
+        if (escala.equals("grande")) {
+            if (edicion.equals("basica")) {
                 valor = (getCantSesiones() * (3500));
             }
-            if (edicion == "avanzada") {
+            if (edicion.equals("avanzada")) {
                 valor = (getCantSesiones() * (3500 + 500));
             }
         }

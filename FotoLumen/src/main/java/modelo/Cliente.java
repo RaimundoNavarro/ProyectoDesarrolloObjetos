@@ -1,41 +1,36 @@
 package modelo;
 
-import com.sun.nio.sctp.IllegalReceiveException;
-
 public class Cliente {
-    private String codigo;
+    private final String codigo;
     private String nombre;
     private String correo;
 
     public Cliente(String codigo, String nombre, String correo) {
-        setCodigo(codigo);
+        if (codigo == null || !codigo.matches("ENT-[0-9]{4}")) {
+            throw new IllegalArgumentException(
+                    "Código de cliente inválido. Use ENT-0001");
+        }
+
+        this.codigo = codigo;
         setNombre(nombre);
         setCorreo(correo);
     }
 
-    public Cliente() {
-    }
+
 
     public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.matches("ENT-[0-9]{3}")) {
-            throw new IllegalReceiveException("Código inválido");
-        }
-        this.codigo = codigo;
-    }
-
-    public String getNombre(String nombre) {
+    public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre == "") {
-            throw new IllegalReceiveException("Nombre inválido");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre inválido");
         }
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
     }
 
     public String getCorreo() {
