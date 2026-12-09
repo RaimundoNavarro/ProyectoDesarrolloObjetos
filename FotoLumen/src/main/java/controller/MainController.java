@@ -65,7 +65,25 @@ public class MainController {
         colCosto.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearCosto(c.getValue().calcularValor())));
         tabla.setPlaceholder(new Label("No hay tratamientos para mostrar."));
+        cbEstado.setItems(FXCollections.observableArrayList(
+                "Pendiente",
+                "En proceso",
+                "Finalizada"
+        ));
+        cbEscala.setItems(FXCollections.observableArrayList(
+                "pequeña",
+                "grande"
+        ));
+        cbEdicion.setItems(FXCollections.observableArrayList(
+                "basica",
+                "avanzada"
+        ));
 
+        // Fondo
+        cbFondo.setItems(FXCollections.observableArrayList(
+                "simple",
+                "especial"
+        ));
         limpiarFormulario();
         cargarTabla();
     }
@@ -113,6 +131,11 @@ public class MainController {
 
     private ReservaFoto crearDesdeFormulario() {
         String tipo = cbTipo.getValue();
+        String estado = cbEstado.getValue();
+        String fondo = cbFondo.getValue();
+        String edicion = cbEdicion.getValue();
+        String escala = cbEscala.getValue();
+
         if (tipo == null) {
             throw new IllegalArgumentException("Selecciona el tipo.");
         }
@@ -121,9 +144,9 @@ public class MainController {
         int personas = leerEntero(txtPersonas.getText(), "Personas: debe ser un número entero.");
 
         if (Retrato.TIPO.equals(tipo)) {
-            return new Retrato("001",descripcion, sesiones, cbEstado.getValue(), "", personas, cbFondo.getValue());
+            return new Retrato("001",descripcion, sesiones, estado, "", personas, fondo);
         }
-        return new Producto("001",descripcion, sesiones, cbEstado.getValue(), "", txtPersonas.getText(), cbFondo.getValue());
+        return new Producto("001",descripcion, sesiones, estado, "", edicion, escala);
     }
 
 
