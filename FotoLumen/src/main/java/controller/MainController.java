@@ -112,18 +112,17 @@ public class MainController {
         }
 
         try {
-            if (enEdicion == null) {
-                dao.insertar(reservaFoto);
-                cargarTabla();
-                limpiarFormulario();
-                System.out.println(" registrado correctamente.");
-            } else {
-                reservaFoto.setCodigo(enEdicion.getCodigo());
-                dao.actualizar(reservaFoto);
-                cargarTabla();
-                limpiarFormulario();
-                System.out.println(" actualizado correctamente.");
-            }
+            dao.insertar(reservaFoto);
+            cargarTabla();
+            limpiarFormulario();
+            System.out.println(" registrado correctamente.");
+//            } else {
+//                reservaFoto.setCodigo(enEdicion.getCodigo());
+//                dao.actualizar(reservaFoto);
+//                cargarTabla();
+//                limpiarFormulario();
+//                System.out.println(" actualizado correctamente.");
+//            }
         } catch (IllegalArgumentException | SQLException e) {
             System.out.println((e.getMessage()));
         }
