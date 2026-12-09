@@ -3,6 +3,7 @@ package modelo;
 public class Producto extends ReservaFoto implements Resumible{
 
 
+    public static final String TIPO = "Producto";
     private String escala;
     private String edicion;
 
@@ -48,6 +49,11 @@ public class Producto extends ReservaFoto implements Resumible{
             }
         }
         return valor;
+    }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override

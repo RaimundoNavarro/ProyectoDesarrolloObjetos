@@ -71,4 +71,6 @@ public abstract class ReservaFoto {
 
     // Metodo Abstracto
     public abstract int calcularValor();
+
+    public abstract String getTipo();
 }

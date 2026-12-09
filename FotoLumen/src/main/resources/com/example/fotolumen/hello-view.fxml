@@ -5,20 +5,22 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="452.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="452.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
    <children>
       <VBox prefHeight="400.0" prefWidth="682.0">
          <children>
             <VBox prefHeight="284.0" prefWidth="527.0">
                <children>
-                  <TableView prefHeight="182.0" prefWidth="545.0">
+                  <TableView fx:id="tabla" prefHeight="182.0" prefWidth="545.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="Codigo" />
-                        <TableColumn prefWidth="75.0" text="Descripcion" />
-                      <TableColumn prefWidth="75.0" text="Cant Sesion" />
-                        <TableColumn prefWidth="75.0" text="Estado" />
-                        <TableColumn prefWidth="75.0" text="Tipo" />
-                        <TableColumn prefWidth="75.0" text="Costo Foto" />
+                      <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
+                        <TableColumn fx:id="colDesc" prefWidth="75.0" text="Descripcion" />
+                      <TableColumn fx:id="colCantSes" prefWidth="75.0" text="Cant Sesion" />
+                        <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
+                        <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
+                        <TableColumn fx:id="colCosto" prefWidth="75.0" text="Costo Foto" />
                     </columns>
                   </TableView>
                   <GridPane>
@@ -49,14 +51,14 @@
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font></Label>
-                        <ComboBox prefWidth="150.0" GridPane.columnIndex="1" />
-                        <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <TextField GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <ComboBox fx:id="cbTipo" prefWidth="150.0" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cbEstado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtDesc" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <GridPane.margin>
                               <Insets right="100.0" />
                            </GridPane.margin>
                         </TextField>
-                        <TextField GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <TextField fx:id="txtCantSes" GridPane.columnIndex="1" GridPane.rowIndex="2">
                            <GridPane.margin>
                               <Insets right="370.0" />
                            </GridPane.margin>
@@ -91,8 +93,8 @@
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font></Label>
-                              <ComboBox prefWidth="150.0" GridPane.columnIndex="1" />
-                              <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <ComboBox fx:id="cbEscala" prefWidth="150.0" GridPane.columnIndex="1" />
+                              <ComboBox fx:id="cbEdicion" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                            </children>
                            <VBox.margin>
                               <Insets top="20.0" />
@@ -127,8 +129,8 @@
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font></Label>
-                              <TextField GridPane.columnIndex="1" />
-                              <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtPersonas" GridPane.columnIndex="1" />
+                              <ComboBox fx:id="cbFondo" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                            </children>
                            <VBox.margin>
                               <Insets top="20.0" />
@@ -140,7 +142,7 @@
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Button mnemonicParsing="false" text="Registrar">
+                  <Button fx:id="btnRegistrar" mnemonicParsing="false" text="Registrar">
                      <HBox.margin>
                         <Insets left="20.0" top="30.0" />
                      </HBox.margin>
@@ -148,7 +150,23 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Button>
-                  <Button mnemonicParsing="false" text="Cancelar">
+                  <Button fx:id="btnCancelar" mnemonicParsing="false" text="Cancelar">
+                     <HBox.margin>
+                        <Insets left="20.0" top="30.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnEditar" mnemonicParsing="false" text="Editar">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="20.0" top="30.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar">
                      <HBox.margin>
                         <Insets left="20.0" top="30.0" />
                      </HBox.margin>

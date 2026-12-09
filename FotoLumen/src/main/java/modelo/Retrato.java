@@ -2,6 +2,7 @@ package modelo;
 
 public class Retrato extends ReservaFoto implements Resumible {
 
+    public static final String TIPO = "Retrato";
     private int personas;
     private String fondo;
 
@@ -47,6 +48,11 @@ public class Retrato extends ReservaFoto implements Resumible {
             valor = (getCantSesiones() * getPersonas() * 150);
         }
         return valor;
+    }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
