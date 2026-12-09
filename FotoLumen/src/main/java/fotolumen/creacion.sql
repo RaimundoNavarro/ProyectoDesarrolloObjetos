@@ -8,6 +8,15 @@ CHARACTER SET utf8mb4;
 
 USE fotolumen;
 
+CREATE USER 'fotolumen_app'@'localhost'
+    IDENTIFIED BY 'duoc2026';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON fotolumen.*
+    TO 'fotolumen_app'@'localhost';
+
+SHOW GRANTS FOR 'fotolumen_app'@'localhost';
+
 
 -- =========================================
 -- TABLA CLIENTE
