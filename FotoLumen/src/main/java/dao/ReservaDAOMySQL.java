@@ -1,6 +1,6 @@
-package com.example.fotolumen.dao;
+package dao;
 
-import com.example.fotolumen.database.ConexionMySQL;
+import database.ConexionMySQL;
 import modelo.ReservaFoto;
 import modelo.Retrato;
 import modelo.Producto;
