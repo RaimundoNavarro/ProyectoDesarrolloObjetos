@@ -1,4 +1,4 @@
-package com.example.fotolumen;
+package fotolumen;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

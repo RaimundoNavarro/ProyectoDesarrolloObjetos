@@ -1,4 +1,4 @@
-package com.example.fotolumen.dao;
+package dao;
 
 import modelo.Cliente;
 import java.sql.SQLException;
